@@ -1,0 +1,783 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Inter:wght@300;400;600;700;900&display=swap');
+
+  .carousel-wrap {
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    background: transparent;
+    padding: 0;
+    user-select: none;
+  }
+
+  .slide-nav {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #e8d5b8;
+    cursor: pointer;
+    transition: all 0.25s;
+    border: none;
+    padding: 0;
+  }
+  .dot.active { background: #b5561e; width: 24px; border-radius: 4px; }
+
+  .slide-container {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-width: 540px;
+    margin: 0 auto;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .slide {
+    display: none;
+    width: 100%; height: 100%;
+    position: absolute;
+    top: 0; left: 0;
+  }
+  .slide.active { display: flex; }
+
+  /* SLIDE 1 — Cover */
+  .s1 {
+    background: #6b2d12;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 0;
+    position: relative;
+  }
+  .s1-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, #6b2d12 0%, #b5561e 55%, #6b2737 100%);
+  }
+  .s1-texture {
+    position: absolute; inset: 0;
+    opacity: 0.08;
+    background-image: repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%);
+    background-size: 6px 6px;
+  }
+  .s1-bigtext {
+    position: absolute;
+    top: 18px; right: -12px;
+    font-size: 160px;
+    font-weight: 900;
+    color: #f7f0e6;
+    opacity: 0.06;
+    letter-spacing: -6px;
+    line-height: 1;
+    font-family: 'Inter', sans-serif;
+    white-space: nowrap;
+  }
+  .s1-content {
+    position: relative;
+    z-index: 2;
+    padding: 36px 36px 0 36px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .s1-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #e8834a;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .s1-script {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 28px;
+    color: #e8d5b8;
+    font-weight: 400;
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+  .s1-title {
+    font-size: 62px;
+    font-weight: 900;
+    color: #f7f0e6;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    line-height: 0.92;
+    margin-bottom: 24px;
+  }
+  .s1-sub {
+    font-size: 14px;
+    color: #e8d5b8;
+    font-weight: 300;
+    line-height: 1.5;
+    max-width: 300px;
+    margin-bottom: 28px;
+  }
+  .s1-footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    height: 36px;
+  }
+  .s1-footer-left {
+    background: #e8834a;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding-left: 36px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #f7f0e6;
+    text-transform: uppercase;
+  }
+  .s1-footer-right {
+    background: #6b2d12;
+    width: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #e8d5b8;
+    letter-spacing: 1px;
+  }
+
+  /* SLIDE 2 — Grupa 1 (świadome kobiety) */
+  .s2 {
+    background: #f7f0e6;
+    flex-direction: row;
+  }
+  .s2-left {
+    width: 42%;
+    background: #6b2d12;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .s2-left-vert {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    font-size: 68px;
+    font-weight: 900;
+    color: #f7f0e6;
+    opacity: 0.09;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    position: absolute;
+    right: 12px;
+  }
+  .s2-left-num {
+    font-size: 96px;
+    font-weight: 900;
+    color: #e8834a;
+    line-height: 1;
+    z-index: 2;
+  }
+  .s2-left-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #e8d5b8;
+    text-transform: uppercase;
+    z-index: 2;
+    margin-top: 6px;
+  }
+  .s2-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px 28px;
+    position: relative;
+  }
+  .s2-section-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #e8834a;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .s2-script {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: #b5561e;
+    margin-bottom: 4px;
+  }
+  .s2-heading {
+    font-size: 28px;
+    font-weight: 900;
+    color: #6b2d12;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    line-height: 1.05;
+    margin-bottom: 14px;
+  }
+  .s2-body {
+    font-size: 13px;
+    color: #444441;
+    line-height: 1.65;
+    font-weight: 400;
+  }
+  .s2-body strong { color: #6b2d12; font-weight: 700; }
+  .s2-bar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: #e8834a;
+  }
+
+  /* SLIDE 3 — Grupa 2 */
+  .s3 {
+    background: #6b2d12;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 38px;
+    position: relative;
+  }
+  .s3-bg-text {
+    position: absolute;
+    bottom: -20px; right: -8px;
+    font-size: 130px;
+    font-weight: 900;
+    color: #f7f0e6;
+    opacity: 0.06;
+    text-transform: uppercase;
+    letter-spacing: -4px;
+    line-height: 1;
+  }
+  .s3-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #e8834a;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .s3-script {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: #e8d5b8;
+    margin-bottom: 6px;
+  }
+  .s3-heading {
+    font-size: 38px;
+    font-weight: 900;
+    color: #f7f0e6;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    line-height: 0.95;
+    margin-bottom: 18px;
+  }
+  .s3-body {
+    font-size: 13.5px;
+    color: #e8d5b8;
+    line-height: 1.65;
+    font-weight: 300;
+    max-width: 400px;
+    position: relative;
+    z-index: 2;
+  }
+  .s3-body strong { color: #e8834a; font-weight: 700; }
+  .s3-num {
+    position: absolute;
+    top: 36px; right: 36px;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    border: 2px solid #e8834a;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 900;
+    color: #e8834a;
+  }
+
+  /* SLIDES 4-6 — Pain point slides */
+  .s-pain {
+    background: #f7f0e6;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .s-pain-top {
+    height: 44%;
+    background: #6b2737;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 36px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .s-pain-top-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #6b2737 0%, #6b2d12 100%);
+  }
+  .s-pain-icon-bg {
+    position: absolute;
+    right: 20px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 90px;
+    opacity: 0.12;
+    color: #f7f0e6;
+  }
+  .s-pain-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #e8834a;
+    text-transform: uppercase;
+    z-index: 2;
+    position: relative;
+    margin-bottom: 6px;
+  }
+  .s-pain-top-title {
+    font-size: 34px;
+    font-weight: 900;
+    color: #f7f0e6;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    line-height: 1;
+    position: relative;
+    z-index: 2;
+  }
+  .s-pain-top-title em {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-style: italic;
+    text-transform: none;
+    font-size: 26px;
+    display: block;
+    color: #e8d5b8;
+  }
+  .s-pain-bottom {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px 36px;
+  }
+  .s-pain-body {
+    font-size: 14px;
+    color: #444441;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+  .s-pain-body strong { color: #6b2d12; font-weight: 700; }
+  .s-pain-bar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: #e8834a;
+  }
+  .s-pain-slidenum {
+    position: absolute;
+    top: 20px; right: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #e8834a;
+    letter-spacing: 1px;
+  }
+
+  /* SLIDE 7 — Czego pragniesz */
+  .s7 {
+    background: #6b2d12;
+    flex-direction: column;
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .s7-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(145deg, #6b2d12 0%, #6b2737 100%);
+  }
+  .s7-bigtext {
+    position: absolute;
+    top: -10px; left: -10px;
+    font-size: 200px;
+    font-weight: 900;
+    color: #f7f0e6;
+    opacity: 0.04;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .s7-content { position: relative; z-index: 2; }
+  .s7-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #e8834a;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .s7-script {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 24px;
+    color: #e8d5b8;
+    margin-bottom: 2px;
+  }
+  .s7-heading {
+    font-size: 40px;
+    font-weight: 900;
+    color: #f7f0e6;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    line-height: 0.95;
+    margin-bottom: 20px;
+  }
+  .s7-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .s7-item {
+    background: rgba(247, 240, 230, 0.08);
+    border: 1px solid rgba(232, 131, 74, 0.3);
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .s7-item-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #e8834a;
+    margin-bottom: 4px;
+  }
+  .s7-item-text {
+    font-size: 12px;
+    color: #e8d5b8;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* SLIDE 8 — CTA */
+  .s8 {
+    background: #f7f0e6;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .s8-top-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: #e8834a;
+  }
+  .s8-bottom-bar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 5px;
+    background: #6b2d12;
+  }
+  .s8-bg-circle {
+    position: absolute;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    border: 40px solid #e8d5b8;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .s8-content {
+    position: relative;
+    z-index: 2;
+    padding: 40px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .s8-script {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: #b5561e;
+    margin-bottom: 4px;
+  }
+  .s8-heading {
+    font-size: 52px;
+    font-weight: 900;
+    color: #6b2d12;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    line-height: 0.9;
+    margin-bottom: 16px;
+  }
+  .s8-sub {
+    font-size: 14px;
+    color: #444441;
+    line-height: 1.6;
+    max-width: 320px;
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+  .s8-cta {
+    background: #b5561e;
+    color: #f7f0e6;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: 24px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-bottom: 12px;
+  }
+  .s8-cta:hover { background: #6b2d12; }
+  .s8-link {
+    font-size: 12px;
+    color: #b5561e;
+    text-decoration: none;
+    letter-spacing: 1px;
+  }
+
+  /* Arrow buttons */
+  .arrow-area {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .arr-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: #e8d5b8;
+    border: none;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    color: #6b2d12;
+    transition: background 0.2s;
+  }
+  .arr-btn:hover { background: #e8834a; color: #f7f0e6; }
+
+  .slide-counter {
+    text-align: center;
+    font-size: 12px;
+    color: #888780;
+    margin-top: 8px;
+    letter-spacing: 1px;
+  }
+</style>
+
+<div class="carousel-wrap" role="region" aria-label="Karuzela: Dla kogo jest proces Moje Korzenie">
+  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Karuzela Instagram — Dla kogo jest proces Moje Korzenie</h2>
+
+  <div class="slide-nav" id="dots"></div>
+
+  <div class="slide-container" id="slides">
+
+    <!-- SLIDE 1 — Cover -->
+    <div class="slide s1 active" data-index="0">
+      <div class="s1-bg"></div>
+      <div class="s1-texture"></div>
+      <div class="s1-bigtext">KORZENIE</div>
+      <div class="s1-content">
+        <div class="s1-tag">Moje Korzenie · Hipnoterapia</div>
+        <div class="s1-script">Dla kogo jest</div>
+        <div class="s1-title">Ten<br>proces?</div>
+        <div class="s1-sub">Czy to przestrzeń właśnie dla Ciebie? Sprawdź, zanim zaczniesz.</div>
+      </div>
+      <div class="s1-footer">
+        <div class="s1-footer-left">moje korzenie</div>
+        <div class="s1-footer-right">1 / 8</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2 — Grupa 1 -->
+    <div class="slide s2" data-index="1">
+      <div class="s2-left">
+        <div class="s2-left-vert">GRUPO</div>
+        <div class="s2-left-num">01</div>
+        <div class="s2-left-label">Świadoma</div>
+      </div>
+      <div class="s2-right">
+        <div class="s2-section-tag">Dla kogo · Grupa 1</div>
+        <div class="s2-script">Już wiele zrobiłaś</div>
+        <div class="s2-heading">Świadoma<br>kobieta</div>
+        <div class="s2-body">
+          Byłaś na terapii, czytałaś książki, pracowałaś na sesjach. Włożyłaś ogromną pracę, by siebie zrozumieć.<br><br>
+          A jednak… <strong>coś wciąż trzyma Cię w miejscu.</strong> Czujesz, że przyczyna leży głębiej.
+        </div>
+        <div class="s2-bar"></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3 — Grupa 2 -->
+    <div class="slide s3" data-index="2">
+      <div class="s3-bg-text">START</div>
+      <div class="s3-num">02</div>
+      <div class="s3-tag">Dla kogo · Grupa 2</div>
+      <div class="s3-script">Dopiero zaczynasz</div>
+      <div class="s3-heading">Szukasz<br>kierunku</div>
+      <div class="s3-body">
+        Nie musisz mieć za sobą lat terapii. Wystarczy, że czujesz <strong>silne pragnienie zmiany</strong> i szukasz narzędzi, które pomogą Ci zrozumieć swoje emocje, reakcje i siebie.<br><br>
+        Ten proces pomoże Ci zbudować solidne fundamenty — korzenie, z których wyrosną Twoje skrzydła.
+      </div>
+    </div>
+
+    <!-- SLIDE 4 — Pain: emocje -->
+    <div class="slide s-pain" data-index="3">
+      <div class="s-pain-top">
+        <div class="s-pain-top-bg"></div>
+        <i class="ti ti-flame s-pain-icon-bg" aria-hidden="true"></i>
+        <div style="position:relative;z-index:2;">
+          <div class="s-pain-label">Rozpoznajesz siebie?</div>
+          <div class="s-pain-top-title">
+            <em>Emocje</em>
+            biorą górę
+          </div>
+        </div>
+      </div>
+      <div class="s-pain-bottom">
+        <div class="s-pain-body">
+          Wiesz, skąd się biorą — a jednak wciąż czujesz lęk przed odrzuceniem, oceną, byciem widzianą.<br><br>
+          Kiedy ktoś Cię skrytykuje, <strong>napięcie w ciele wraca</strong>. Chcesz reagować spokojniej. Jeszcze nie wiesz jak.
+        </div>
+      </div>
+      <div class="s-pain-slidenum">4 / 8</div>
+      <div class="s-pain-bar"></div>
+    </div>
+
+    <!-- SLIDE 5 — Pain: relacje -->
+    <div class="slide s-pain" data-index="4">
+      <div class="s-pain-top">
+        <div class="s-pain-top-bg"></div>
+        <i class="ti ti-heart s-pain-icon-bg" aria-hidden="true"></i>
+        <div style="position:relative;z-index:2;">
+          <div class="s-pain-label">Rozpoznajesz siebie?</div>
+          <div class="s-pain-top-title">
+            <em>Relacje</em>
+            i bliskość
+          </div>
+        </div>
+      </div>
+      <div class="s-pain-bottom">
+        <div class="s-pain-body">
+          Pragniesz bliskości, ale przyciągasz chłodnych, niedostępnych partnerów. Trudno Ci powiedzieć „nie", choć bardzo chcesz.<br><br>
+          <strong>Wycofujesz się</strong>, zanim ktoś zdąży podejść za blisko. Bo bliskość to jednocześnie to, czego najbardziej pragniesz — i czego najbardziej się boisz.
+        </div>
+      </div>
+      <div class="s-pain-slidenum">5 / 8</div>
+      <div class="s-pain-bar"></div>
+    </div>
+
+    <!-- SLIDE 6 — Pain: ciało i spokój -->
+    <div class="slide s-pain" data-index="5">
+      <div class="s-pain-top">
+        <div class="s-pain-top-bg"></div>
+        <i class="ti ti-wind s-pain-icon-bg" aria-hidden="true"></i>
+        <div style="position:relative;z-index:2;">
+          <div class="s-pain-label">Rozpoznajesz siebie?</div>
+          <div class="s-pain-top-title">
+            <em>Ciało</em>
+            wciąż biega
+          </div>
+        </div>
+      </div>
+      <div class="s-pain-bottom">
+        <div class="s-pain-body">
+          Siadasz odpocząć, a głos w głowie mówi: „jeszcze tyle do zrobienia". Więc biegniesz dalej — choć <strong>Twoje ciało od dawna szepcze: zatrzymaj się</strong>.<br><br>
+          Wiesz, że przyczyna leży głębiej. Jeszcze nie potrafisz jej nazwać.
+        </div>
+      </div>
+      <div class="s-pain-slidenum">6 / 8</div>
+      <div class="s-pain-bar"></div>
+    </div>
+
+    <!-- SLIDE 7 — Pragniesz -->
+    <div class="slide s7" data-index="6">
+      <div class="s7-bg"></div>
+      <div class="s7-bigtext">♡</div>
+      <div class="s7-content">
+        <div class="s7-tag">A głęboko pragniesz…</div>
+        <div class="s7-script">Czego naprawdę chcesz</div>
+        <div class="s7-heading">Twoje<br>marzenia</div>
+        <div class="s7-grid">
+          <div class="s7-item">
+            <div class="s7-item-dot"></div>
+            <div class="s7-item-text">Spokoju, który zostaje — nie tylko po medytacji</div>
+          </div>
+          <div class="s7-item">
+            <div class="s7-item-dot"></div>
+            <div class="s7-item-text">Budzić się z energią i lekkością</div>
+          </div>
+          <div class="s7-item">
+            <div class="s7-item-dot"></div>
+            <div class="s7-item-text">Relacji opartych na zaufaniu i bezpieczeństwie</div>
+          </div>
+          <div class="s7-item">
+            <div class="s7-item-dot"></div>
+            <div class="s7-item-text">Być sobą — bez masek, bez lęku przed krytyką</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 8 — CTA -->
+    <div class="slide s8" data-index="7">
+      <div class="s8-top-bar"></div>
+      <div class="s8-bottom-bar"></div>
+      <div class="s8-bg-circle"></div>
+      <div class="s8-content">
+        <div class="s8-script">Czas wrócić</div>
+        <div class="s8-heading">Do<br>siebie</div>
+        <div class="s8-sub">Jeśli rozpoznałaś siebie w tych słowach — ten proces jest właśnie dla Ciebie. Zapraszam Cię w przestrzeń, gdzie możesz odłożyć wszystkie maski.</div>
+        <button class="s8-cta" onclick="sendPrompt('Chcę dowiedzieć się więcej o procesie Moje Korzenie i umówić sesję wprowadzającą')">Umów sesję wprowadzającą →</button>
+        <span class="s8-link">Link w bio · mojekorzenie.pl</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="arrow-area">
+    <button class="arr-btn" id="prev" aria-label="Poprzedni slajd"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
+    <button class="arr-btn" id="next" aria-label="Następny slajd"><i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+  </div>
+  <div class="slide-counter" id="counter">1 / 8</div>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dotsContainer = document.getElementById('dots');
+  const counter = document.getElementById('counter');
+  let current = 0;
+
+  slides.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Slajd ' + (i + 1));
+    d.onclick = () => goTo(i);
+    dotsContainer.appendChild(d);
+  });
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    dotsContainer.children[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dotsContainer.children[current].classList.add('active');
+    counter.textContent = (current + 1) + ' / ' + slides.length;
+  }
+
+  document.getElementById('prev').onclick = () => goTo(current - 1);
+  document.getElementById('next').onclick = () => goTo(current + 1);
+</script>
